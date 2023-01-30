@@ -6,7 +6,7 @@
 /*   By: mmaqbour <mmaqbour@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/28 11:20:00 by mmaqbour          #+#    #+#             */
-/*   Updated: 2023/01/28 11:20:00 by mmaqbour         ###   ########.fr       */
+/*   Updated: 2023/01/30 16:05:00 by mmaqbour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,28 @@
 
 void	handler(int sig, siginfo_t *info, void *ptr)
 {
+	static int		i;
+	static char		c;
+	static pid_t	pid_client;
+
 	(void)ptr;
-	(void)sig;
-	(void)info;
+	if (pid_client != info->si_pid)
+	{
+		pid_client = info->si_pid;
+		i = 0;
+		c = 0;
+	}
+	if (sig == SIGUSR1)
+		c = (c << 1) | 1;
+	else if (sig == SIGUSR2)
+		c = (c << 1) | 0;
+	i++;
+	if (i == 8)
+	{
+		ft_putchar_fd(c, 1);
+		i = 0;
+		c = 0;
+	}
 }
 
 int	main(int ac, char **av)
