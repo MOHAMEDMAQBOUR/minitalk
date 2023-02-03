@@ -6,7 +6,7 @@
 /*   By: mmaqbour <mmaqbour@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/01 09:52:00 by mmaqbour          #+#    #+#             */
-/*   Updated: 2023/02/01 09:52:00 by mmaqbour         ###   ########.fr       */
+/*   Updated: 2023/02/03 13:17:00 by mmaqbour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int	main(int ac, char **av)
 		a = ft_atoi(av[1]);
 		while (av[2][i])
 			send_data(av[2][i++], a);
+		send_data('\0', a);
 	}
 	else
 		write(1, "Error : Format ./client <server_pid> <message>\n", 48);
