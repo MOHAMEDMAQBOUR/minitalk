@@ -6,11 +6,27 @@
 /*   By: mmaqbour <mmaqbour@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 14:22:00 by mmaqbour          #+#    #+#             */
-/*   Updated: 2023/02/07 14:22:00 by mmaqbour         ###   ########.fr       */
+/*   Updated: 2023/02/11 17:22:13 by mmaqbour         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minitalk.h"
+
+void	process_bits(int *bit_counter, char *received_char, pid_t *pid_client)
+{
+	if (*bit_counter == 8)
+	{
+		ft_putchar_fd(*received_char, 1);
+		if (!*received_char)
+		{
+			kill(*pid_client, SIGUSR1);
+			pid_client = 0;
+			return ;
+		}
+		*bit_counter = 0;
+		*received_char = 0;
+	}
+}
 
 void	handler(int sig, siginfo_t *info, void *ptr)
 {
@@ -30,12 +46,7 @@ void	handler(int sig, siginfo_t *info, void *ptr)
 	else if (sig == SIGUSR2)
 		c = (c << 1) | 0;
 	i++;
-	if (i == 8)
-	{
-		ft_putchar_fd(c, 1);
-		i = 0;
-		c = 0;
-	}
+	process_bits(&i, &c, &pid_client_bonus);
 }
 
 int	main(int ac, char **av)
